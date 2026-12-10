@@ -1,0 +1,41 @@
+# Dependabot raises security updates only: routine version updates are
+# handled by Renovate. open-pull-requests-limit: 0 turns off version updates
+# without affecting security updates, which are grouped into one pull request
+# per ecosystem.
+version: 2
+
+updates:
+  - package-ecosystem: "bundler"
+    directories:
+      - "/"
+      - "/provisioners/puppet/modules/config"
+    schedule:
+      interval: "daily"
+    open-pull-requests-limit: 0
+    groups:
+      bundler-security-updates:
+        applies-to: security-updates
+        patterns:
+          - "*"
+
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "daily"
+    open-pull-requests-limit: 0
+    groups:
+      pip-security-updates:
+        applies-to: security-updates
+        patterns:
+          - "*"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "daily"
+    open-pull-requests-limit: 0
+    groups:
+      github-actions-security-updates:
+        applies-to: security-updates
+        patterns:
+          - "*"
